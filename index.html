@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>釜山自由行 2026.12</title>
-<meta name="claude:search" content="釜山自由行的手機版旅遊手冊。分頁查看首頁倒數、航班、每日行程、待辦、住宿、出發前清單與行李清單，日系插畫風格。">
+<meta name="claude:search" content="釜山自由行的手機版旅遊手冊。分頁查看首頁倒數、航班、每日行程、口袋名單、待辦、住宿、出發前清單與行李清單，日系插畫風格。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
@@ -96,7 +96,7 @@ footer{text-align:center;margin-top:36px;font-size:14px}
 </head>
 <body>
 <nav aria-label="頁面選單">
-<a href="#home">首頁</a><a href="#flight">航班</a><a href="#days">每日行程</a><a href="#todo">待辦</a><a href="#hotel">住宿</a><a href="#pre">出發前</a><a href="#pack">行李</a>
+<a href="#home">首頁</a><a href="#flight">航班</a><a href="#days">每日行程</a><a href="#pick">口袋名單</a><a href="#todo">待辦</a><a href="#hotel">住宿</a><a href="#pre">出發前</a><a href="#pack">行李</a>
 </nav>
 <main id="top">
 <div class="card hero banner">
@@ -151,6 +151,13 @@ footer{text-align:center;margin-top:36px;font-size:14px}
 <p style="font-size:13px;margin-top:6px">※ 時間為參考安排，實際請依交通與營業時間調整。</p>
 </section>
 
+<section id="pick">
+<h2>口袋名單</h2>
+<div class="tabs" id="ptabs" role="tablist" aria-label="吃的或逛的"></div>
+<div id="plist"></div>
+<p style="font-size:13px;margin-top:8px">※ 點店名可開 Naver 地圖搜尋。營業時間出發前請再確認。</p>
+</section>
+
 <section id="todo">
 <h2>行程待辦</h2>
 <div class="card"><div class="pg" data-pg="todo"></div><div class="bar"><i data-bar="todo"></i></div><ul class="ck" data-list="todo"></ul></div>
@@ -182,6 +189,7 @@ var DAYS=[
 ["12:00","前往西面","搭輕軌轉地鐵到西面站，行李寄放方式看飯店前一天通知",["mrt"]],
 ["13:00","松亭三代豬肉湯飯","抵達後的第一餐",["walk"]],
 ["14:30","樂天百貨西面店服務台","辦樂天會員卡，可當交通卡使用",["walk"],1],
+["15:00","Money Box 換錢","西面分店",["walk"]],
 ["15:30","西面地下街","逛街、買點小東西",["walk"]],
 ["16:00","Gem Stay 入住","16:00 起可入住",["walk"]],
 ["18:30","味贊王鹽烤肉","晚餐",["walk"]]]},
@@ -189,7 +197,8 @@ var DAYS=[
 ["10:00","西面出發","地鐵 2 號線往 Centum City",["mrt"]],
 ["10:45","新世界百貨 Centum City","10:30 開門，逛街、聖誕市集",["walk"]],
 ["13:00","海雲台市場","午餐吃小吃",["mrt","walk"]],
-["14:30","海雲台海灘","散步往尾浦方向走",["walk"]],
+["14:15","海雲台海灘","散步往尾浦方向走",["walk"]],
+["14:45","ovone 咖啡","尾浦附近，看海休息",["walk"]],
 ["15:40","尾浦站報到","提早到，可能要排隊",["walk"]],
 ["16:00","天空膠囊列車","約 30 分鐘到青沙浦",["train"],1],
 ["16:45","青沙浦看夕陽","紅白燈塔、平交道拍照",["walk"]],
@@ -201,7 +210,7 @@ var DAYS=[
 ["12:30","BIFF 廣場","電影街小吃與逛街",["walk"]],
 ["14:00","富平罐頭市場","夜市氛圍的小吃街",["walk"]],
 ["15:30","國際市場","傳統市場散步",["walk"]],
-["17:00","光復路","商店街逛逛，晚餐隨意吃",["walk"]],
+["17:00","光復路","商店街逛逛，晚餐可選大發生魚片或大屋",["walk"]],
 ["19:30","回西面休息","",["mrt"]]]},
 {d:"12/30",w:"三",t:"甘川與松島",s:"彩色村落・海上纜車",i:[
 ["09:30","出發前往甘川","",["mrt","bus"]],
@@ -210,8 +219,11 @@ var DAYS=[
 ["17:30","樂天超市","補貨、買伴手禮",["bus"]]]},
 {d:"12/31",w:"四",t:"廣安里",s:"海灘咖啡廳・跨年",i:[
 ["11:00","慢慢出門","年底安排輕鬆一點",["walk"]],
-["14:00","海灘咖啡廳","看廣安大橋，休息充電",["mrt"]],
-["19:00","晚餐＋提早卡位","人潮會很多，先決定散場後的回程方式",["walk"]],
+["12:00","Fujuin 廣安午餐","韓式烤肉",["mrt","walk"]],
+["14:00","Frank Coffin' Bar","看廣安大橋，休息充電",["walk"]],
+["15:30","廣安里海灘","散步拍照",["walk"]],
+["17:00","銀海帶魚晚餐","最後點餐 20:00",["walk"]],
+["19:00","La Feuille 卡位","人潮很多，先決定散場後的回程方式；跨年營業時間可能調整",["walk"]],
 ["21:00","無人機秀與倒數","廣安里海灘跨年",["walk"],1]]},
 {d:"1/1",w:"五",t:"返程",s:"回台中",i:[
 ["08:15","從住宿出發","11:00 前退房",["bus"]],
@@ -223,13 +235,28 @@ pre:["護照有效期限確認","訂好機票與住宿，截圖存手機","購�
 pack:["護照與證件","手機與充電線","行動電源（隨身帶）","保暖外套、毛帽、手套","暖暖包","好走的鞋","個人藥品","轉接頭（韓國 220V 圓孔）","雨傘","環保袋（買伴手禮）","牙刷／牙膏","乳液／化妝水"]};
 var $=function(s,r){return(r||document).querySelector(s)};
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+/* picks: [name, korean query, note] */
+var PICKS={"吃的":{
+"西面":[["松亭三代湯飯","송정3대국밥 서면","豬肉湯飯・12/27"],["味贊王鹽烤肉 西面店","맛찬들왕소금구이 서면점","烤肉・12/27 晚餐"],["烤肉的男人","고기굽는남자 서면점","烤肉"],["丹頂鶴","두루미 전포","烤肉，可能要候位"],["老宅邸烤肉","올드맨션 전포","烤肉，最少點 3 份"],["Gojip 西面本店","고짚 서면","烤肉"],["螞蟻家 西面一番街直營店","개미집 서면","章魚牛腸蝦鍋，偏辣"]],
+"南浦洞":[["札嘎其市場","자갈치시장","海鮮・12/29"],["大發生魚片","대박횟집 남포","南浦店或富平新館"],["南浦雪濃湯","남포설렁탕","24 小時營業"],["大屋","큰집 남포동","韓定食，札嘎其站步行約 6 分"]],
+"海雲台":[["ovone 咖啡","오브원 미포","海景咖啡・12/28"]],
+"廣安里・民樂洞":[["Fujuin 廣安","푸주인 광안","烤肉・12/31 午餐"],["Frank Coffin' Bar","프랭크커핀바 광안점","海景咖啡・12/31"],["銀海帶魚","은해갈치 민락","週三公休、最後點餐 20:00・12/31"],["La Feuille 廣安店","La feuille 광안","咖啡烘焙，可看無人機秀・12/31"]]},
+"逛的":{
+"西面":[["Money Box 西面分店","머니박스 서면","換錢・12/27"],["나영 換錢所","나영환전소 서면","換錢，週日看起來沒開"],["ADER ERROR 西面店","아더에러 서면","服飾"],["大創 西面 2 號店","다이소 서면2호점","生活雜貨"]],
+"南浦洞":[["大創 南浦店","다이소 남포","生活雜貨"],["Olive Young 南浦店","올리브영 부산남포","美妝"],["樂天超市 光復店","롯데마트 광복점","伴手禮・12/30"]],
+"海雲台":[["ADER ERROR Centum City","신세계 센텀시티 아더에러","3 樓・12/28"],["The Bay 101","더베이101","夜景・12/28"]]}};
+var ptabs=document.getElementById("ptabs"),plist=document.getElementById("plist");
+function pick(name){Array.prototype.forEach.call(ptabs.children,function(b){b.setAttribute("aria-selected",b.textContent===name)});
+plist.innerHTML=Object.keys(PICKS[name]).map(function(area){return'<div class="dh" style="margin-top:14px"><h3>'+area+'</h3></div>'+PICKS[name][area].map(function(s){return'<div class="it" style="margin-bottom:10px"><div class="n"><a style="color:inherit" target="_blank" rel="noopener" href="https://map.naver.com/p/search/'+encodeURIComponent(s[1])+'">'+s[0]+' 📍</a></div><div class="d">'+s[2]+'</div></div>'}).join("")}).join("")}
+Object.keys(PICKS).forEach(function(n){var b=document.createElement("button");b.type="button";b.className="tab";b.setAttribute("role","tab");b.textContent=n;b.onclick=function(){pick(n)};ptabs.appendChild(b)});
+pick("吃的");
 /* page tabs */
 var links=document.querySelectorAll("nav a");
 function route(){var ids=Array.prototype.map.call(links,function(a){return a.getAttribute("href").slice(1)});
 var now=ids.indexOf(location.hash.slice(1))>=0?location.hash.slice(1):"home";
 ids.forEach(function(id){document.getElementById(id).hidden=id!==now});
 links.forEach(function(a){if(a.getAttribute("href")==="#"+now)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-document.querySelector("footer").textContent={home:"🚃 旅途愉快，釜山見！",flight:"✈️ 一路順風，平安起降！",days:"📸 慢慢走，好好吃，多拍照！",todo:"✅ 一項一項打勾，安心出發！",hotel:"🏠 回到西面，好好休息！",pre:"🛂 證件帶好，準備起飛！",pack:"🧳 帶齊暖暖包，戰利品留位置！"}[now];
+document.querySelector("footer").textContent={home:"🚃 旅途愉快，釜山見！",flight:"✈️ 一路順風，平安起降！",days:"📸 慢慢走，好好吃，多拍照！",todo:"✅ 一項一項打勾，安心出發！",pick:"🍴 想吃的都吃到，想逛的都逛到！",hotel:"🏠 回到西面，好好休息！",pre:"🛂 證件帶好，準備起飛！",pack:"🧳 帶齊暖暖包，戰利品留位置！"}[now];
 window.scrollTo({top:0,behavior:"instant"})}
 window.addEventListener("hashchange",route);route();
 /* countdown */
