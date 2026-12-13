@@ -159,7 +159,7 @@ footer{text-align:center;margin-top:36px;font-size:14px}
 <section id="hotel">
 <h2>住宿資訊</h2>
 <div class="card hotel"><h3 style="font-size:20px;margin-bottom:10px">Gem Stay Seomyeon</h3>
-<dl><dt>地址</dt><dd>752 Jungang-daero, Busanjin-gu</dd><dt>入住</dt><dd>16:00 後</dd><dt>退房</dt><dd>11:00 前</dd><dt>行李</dt><dd>免費寄放，方式於入住前一天通知</dd><dt>提供</dt><dd>洗髮精、護髮素、沐浴乳、洗手乳、洗面乳、吹風機、毛巾、洗衣精、洗碗精</dd><dt>不提供</dt><dd>手機充電器、牙刷／牙膏、乳液／化妝水、離子夾、調味料</dd><dt>登記</dt><dd>需先線上登記</dd><dt>年齡</dt><dd>最低入住年齡 19 歲</dd></dl>
+<dl><dt>地址</dt><dd>752 Jungang-daero, Busanjin-gu</dd><dt>入住</dt><dd>16:00 後</dd><dt>退房</dt><dd>11:00 前</dd><dt>行李</dt><dd>免費寄放，方式於入住前一天通知</dd><dt>提供</dt><dd>洗髮精、護髮素、沐浴乳、洗手乳、洗面乳、吹風機、毛巾、洗衣精、洗碗精</dd><dt>不提供</dt><dd>手機充電器、牙刷／牙膏、乳液／化妝水、離子夾、調味料</dd></dl>
 </div>
 </section>
 
@@ -218,8 +218,8 @@ var DAYS=[
 ["10:00","抵達金海機場","辦理報到、託運",["mrt"]],
 ["12:30","JX311 釜山起飛","14:00 抵達台中",["fly"]]]}];
 var LISTS={
-todo:["12/27 西面樂天百貨辦會員卡（可當交通卡）","預約天空膠囊列車（12/28）","確認 12/29 札嘎其早午餐營業時間","12/31 規劃跨年散場回程路線"],
-pre:["護照有效期限確認","確認 K-ETA 或入境規定","訂好機票與住宿，截圖存手機","購買網卡或 eSIM","換韓元、準備海外刷卡","下載地圖與翻譯 App","買旅平險"],
+todo:["12/27 西面樂天百貨辦會員卡（可當交通卡）","12/24–26 填韓國電子入境卡","12/25 去程、12/30 回程星宇線上報到選位","12/26 留意飯店的行李寄放通知","確認 1/1 西面到金海機場的交通和出發時間","確認 12/29 札嘎其早午餐營業時間","12/31 規劃跨年散場回程路線"],
+pre:["護照有效期限確認","訂好機票與住宿，截圖存手機","購買網卡或 eSIM","換韓元、準備海外刷卡","下載地圖與翻譯 App","買旅平險"],
 pack:["護照與證件","手機與充電線","行動電源（隨身帶）","保暖外套、毛帽、手套","暖暖包","好走的鞋","個人藥品","轉接頭（韓國 220V 圓孔）","雨傘","環保袋（買伴手禮）","牙刷／牙膏","乳液／化妝水"]};
 var $=function(s,r){return(r||document).querySelector(s)};
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
@@ -229,6 +229,7 @@ function route(){var ids=Array.prototype.map.call(links,function(a){return a.get
 var now=ids.indexOf(location.hash.slice(1))>=0?location.hash.slice(1):"home";
 ids.forEach(function(id){document.getElementById(id).hidden=id!==now});
 links.forEach(function(a){if(a.getAttribute("href")==="#"+now)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+document.querySelector("footer").textContent={home:"🚃 旅途愉快，釜山見！",flight:"✈️ 一路順風，平安起降！",days:"📸 慢慢走，好好吃，多拍照！",todo:"✅ 一項一項打勾，安心出發！",hotel:"🏠 回到西面，好好休息！",pre:"🛂 證件帶好，準備起飛！",pack:"🧳 帶齊暖暖包，戰利品留位置！"}[now];
 window.scrollTo({top:0,behavior:"instant"})}
 window.addEventListener("hashchange",route);route();
 /* countdown */
@@ -251,7 +252,7 @@ store("busan-day",i)}
 var sv=parseInt(store("busan-day"),10);show(sv>=0&&sv<DAYS.length?sv:0,false);
 /* checklists */
 Object.keys(LISTS).forEach(function(k){var ul=$('[data-list="'+k+'"]'),saved={};
-var key="busan-"+(k==="todo"?"todo2":k);
+var key="busan-"+(k==="pack"?k:k+"3");
 try{saved=JSON.parse(store(key)||"{}")||{}}catch(e){}
 LISTS[k].forEach(function(t,i){var li=document.createElement("li"),l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.checked=!!saved[i];
 c.onchange=function(){saved[i]=c.checked;store(key,JSON.stringify(saved));prog(k)};
