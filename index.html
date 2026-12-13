@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>釜山自由行 2026.12</title>
-<meta name="claude:search" content="釜山自由行的手機版旅遊手冊。分頁查看首頁倒數、航班、每日行程、口袋名單、待辦、住宿、出發前清單與行李清單，日系插畫風格。">
+<title>釜山假期</title>
+<meta name="claude:search" content="釜山假期：釜山自由行的手機版旅遊手冊。分頁查看首頁倒數、航班、每日行程、口袋名單、待辦、住宿、出發前清單與行李清單，日系插畫風格。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
@@ -125,7 +125,7 @@ footer{text-align:center;margin-top:36px;font-size:14px}
 </div>
 <div class="card hero" id="home">
 <div class="tx">
-<h1>釜山自由行</h1>
+<h1>釜山假期</h1>
 <p>2026.12.27 日 – 2027.1.1 五 ・ 6天5夜</p>
 <p class="chip" style="background:var(--leaf);margin-top:8px">台中出發 ✈ 星宇航空</p>
 <div class="count" id="count" aria-live="off"></div>
@@ -153,7 +153,7 @@ footer{text-align:center;margin-top:36px;font-size:14px}
 
 <section id="pick">
 <h2>口袋名單</h2>
-<div class="tabs" id="ptabs" role="tablist" aria-label="吃的或逛的"></div>
+<div class="tabs" id="ptabs" role="tablist" aria-label="選擇地區"></div>
 <div id="plist"></div>
 <p style="font-size:13px;margin-top:8px">※ 點店名可開 Naver 地圖搜尋。營業時間出發前請再確認。</p>
 </section>
@@ -239,17 +239,17 @@ function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localSto
 var PICKS={"吃的":{
 "西面":[["松亭三代湯飯","송정3대국밥 서면","豬肉湯飯・12/27"],["味贊王鹽烤肉 西面店","맛찬들왕소금구이 서면점","烤肉・12/27 晚餐"],["烤肉的男人","고기굽는남자 서면점","烤肉"],["丹頂鶴","두루미 전포","烤肉，可能要候位"],["老宅邸烤肉","올드맨션 전포","烤肉，最少點 3 份"],["Gojip 西面本店","고짚 서면","烤肉"],["螞蟻家 西面一番街直營店","개미집 서면","章魚牛腸蝦鍋，偏辣"]],
 "南浦洞":[["札嘎其市場","자갈치시장","海鮮・12/29"],["大發生魚片","대박횟집 남포","南浦店或富平新館"],["南浦雪濃湯","남포설렁탕","24 小時營業"],["大屋","큰집 남포동","韓定食，札嘎其站步行約 6 分"]],
-"海雲台":[["ovone 咖啡","오브원 미포","海景咖啡・12/28"]],
+"海雲台":[["ovone 咖啡","오브원 미포","海景咖啡・水果蛋糕・12/28"],["螞蟻家 海雲台店","개미집 해운대","章魚牛腸蝦鍋，偏辣"]],
 "廣安里・民樂洞":[["Fujuin 廣安","푸주인 광안","烤肉・12/31 午餐"],["Frank Coffin' Bar","프랭크커핀바 광안점","海景咖啡・12/31"],["銀海帶魚","은해갈치 민락","週三公休、最後點餐 20:00・12/31"],["La Feuille 廣安店","La feuille 광안","咖啡烘焙，可看無人機秀・12/31"]]},
 "逛的":{
-"西面":[["Money Box 西面分店","머니박스 서면","換錢・12/27"],["나영 換錢所","나영환전소 서면","換錢，週日看起來沒開"],["ADER ERROR 西面店","아더에러 서면","服飾"],["大創 西面 2 號店","다이소 서면2호점","生活雜貨"]],
+"西面":[["Money Box 西面分店","머니박스 서면","換錢・12/27"],["나영 換錢所","나영환전소 서면","換錢，週日看起來沒開"],["ADER ERROR 西面店","아더에러 서면","服飾"],["大創 西面 2 號店","다이소 서면2호점","生活雜貨"],["樂天超市 釜山店","롯데마트 부산점","富岩洞，第 2、4 個週一公休"]],
 "南浦洞":[["大創 南浦店","다이소 남포","生活雜貨"],["Olive Young 南浦店","올리브영 부산남포","美妝"],["樂天超市 光復店","롯데마트 광복점","伴手禮・12/30"]],
 "海雲台":[["ADER ERROR Centum City","신세계 센텀시티 아더에러","3 樓・12/28"],["The Bay 101","더베이101","夜景・12/28"]]}};
 var ptabs=document.getElementById("ptabs"),plist=document.getElementById("plist");
-function pick(name){Array.prototype.forEach.call(ptabs.children,function(b){b.setAttribute("aria-selected",b.textContent===name)});
-plist.innerHTML=Object.keys(PICKS[name]).map(function(area){return'<div class="dh" style="margin-top:14px"><h3>'+area+'</h3></div>'+PICKS[name][area].map(function(s){return'<div class="it" style="margin-bottom:10px"><div class="n"><a style="color:inherit" target="_blank" rel="noopener" href="https://map.naver.com/p/search/'+encodeURIComponent(s[1])+'">'+s[0]+' 📍</a></div><div class="d">'+s[2]+'</div></div>'}).join("")}).join("")}
-Object.keys(PICKS).forEach(function(n){var b=document.createElement("button");b.type="button";b.className="tab";b.setAttribute("role","tab");b.textContent=n;b.onclick=function(){pick(n)};ptabs.appendChild(b)});
-pick("吃的");
+function pick(area){Array.prototype.forEach.call(ptabs.children,function(b){b.setAttribute("aria-selected",b.textContent===area)});
+plist.innerHTML=Object.keys(PICKS).filter(function(type){return PICKS[type][area]}).map(function(type){return'<div class="dh" style="margin-top:14px"><h3>'+type+'</h3></div>'+PICKS[type][area].map(function(s){return'<div class="it" style="margin-bottom:10px"><div class="n"><a style="color:inherit" target="_blank" rel="noopener" href="https://map.naver.com/p/search/'+encodeURIComponent(s[1])+'">'+s[0]+' 📍</a></div><div class="d">'+s[2]+'</div></div>'}).join("")}).join("")}
+Object.keys(PICKS["吃的"]).forEach(function(n){var b=document.createElement("button");b.type="button";b.className="tab";b.setAttribute("role","tab");b.textContent=n;b.onclick=function(){pick(n)};ptabs.appendChild(b)});
+pick("西面");
 /* page tabs */
 var links=document.querySelectorAll("nav a");
 function route(){var ids=Array.prototype.map.call(links,function(a){return a.getAttribute("href").slice(1)});
